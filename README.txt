@@ -1,0 +1,26 @@
+DIAPER DEMOLITION
+
+To play: double-click "Diaper Demolition.html". It works without internet. Chrome is best.
+
+Pick a baby, buy a weapon, and save seven worlds: Grass, Underwater, Ice, Air, City, Metal, Lava.
+Each world has three levels. Every level ends with a mini boss, and the third ends with a MEGA BOSS.
+Beat them all to open the endless mode. Nubs (gold coins) buy and upgrade weapons. Level 5 turns
+a weapon gold and unlocks its MAX POWER. Every level hides a golden pacifier: +5 health for good.
+
+Five babies have a power in their own world:
+Aqua, Underwater: hold Space to swim up      Baby Rolo, Ice: skates, faster and never slips
+Bomber, Air: hold Space for the jetpack      Bubu, Lava: fireproof
+Crashout, City: smash 8 enemies for 7 seconds of double damage
+
+The shop (B) also sells 10 abilities, with 3 levels each: wear up to 3 at once. And 6 backpacks,
+like a Jetpack and a Buddy Drone: wear one at a time.
+
+W A S D  run            Mouse        look and aim
+Click    fire (hold)    Right click or E   MAX POWER (level 5)
+1 to 6 or wheel  weapon B            shop, any time
+Space    jump, twice    Shift        roll through attacks
+F        bonk (knocks shields off)   R     Tantrum, when the bar is full
+G        change perspective          M sound     P or Esc pause
+
+Difficulty is on the map: Crawler (easy), Toddler (normal), Terrible Two (hard).
+The game saves in the browser by itself.

@@ -1,0 +1,3 @@
+// missiles should curve a little: fire beside a still target at growing angles, count what lands
+for(const l of [1,5]){const r=[];for(const deg of [0,5,10,15,20,30]){begin(0,0,{missiles:l});timers.length=0;zst='x';for(const p of props.slice())breakProp(p);P.inv=1e9;P.p.set(0,.1,0);const e=spawn('heavy',0,-18);e.K={...e.K,sp:0};e.hp=e.max=1e6;e.v.set(0,0,0);run(20);lookAt(e.p.x,e.p.y+2,e.p.z);P.yaw+=deg*PI/180;K.fire=true;step(1/60);K.fire=false;for(let i=0;i<150;i++)step(1/60);r.push(deg+'deg:'+(1e6-e.hp|0))}console.log('level',l,r.join('  '))}
+begin(0,0,{missiles:5});timers.length=0;zst='x';for(const p of props.slice())breakProp(p);P.inv=1e9;P.p.set(0,.1,0);const e=spawn('heavy',0,-18);e.hp=e.max=1e6;run(20);special();run(400);console.log('storm total',1e6-e.hp|0);

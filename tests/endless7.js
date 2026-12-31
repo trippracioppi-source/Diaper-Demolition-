@@ -1,0 +1,2 @@
+// endless: every boss in turn, the king last, on the volcano and on a normal level
+for(const lv of [20,9]){save=fresh();save.own={laser:5};P.w='laser';startLevel(lv,0,true);running=false;const r=[];for(const w of [5,30,35,65,70]){for(const e of enemies.slice())dropE(e);bosses.length=0;timers.length=0;queue=[];wave=w-1;nextWave();for(let i=0;i<900;i++){P.inv=1e9;step(1/60)}r.push(w+':'+bosses.map(b=>b.kind+' '+(b.hp|0)+' ph'+bossPh+' y'+b.p.y.toFixed(1)).join())}console.log(TH.name,r.join(' | '))}

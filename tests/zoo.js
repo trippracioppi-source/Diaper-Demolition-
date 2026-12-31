@@ -1,0 +1,3 @@
+// every enemy model side by side
+const names=(typeof ZOO!=='undefined'?ZOO:null)||'sprout beetle snail bee stump|diver crab urchin puffer shark|snowman penguin iceguy narwhal yeti|pinwheel gull balloon cloud blimp|hydrant taxi cone pigeon garbage|nutbot saw eye cannon mech|imp flame coal pot golem|updraft'.split('|');
+for(const row of names){const l=row.split(' '),c=document.createElement('canvas');c.width=800;c.height=230;const x=c.getContext('2d');l.forEach((k,i)=>{const im=shotOf([makeRig(k)],160,230,k==='updraft'?22:i===4?13:7.5,k==='updraft'?3.4:i===4?1.9:1.15,.5);const m=new Image();m.src=im;m.onload=()=>x.drawImage(m,i*160,0)});snaps.push([c,row])}show();document.body.lastChild.style.background='#6a7a9a';

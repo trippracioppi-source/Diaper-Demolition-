@@ -1,0 +1,7 @@
+save.ab={speed:3,jump:3,regen:3};save.eq=['speed','jump','regen'];save.pk={jetpack:1};save.pack='jetpack';
+const LV=[7,14];
+// runs and rolls at walls and props from everywhere: the player must never end up inside a brick, or outside the level
+const LO=typeof LV==='undefined'?[0,7]:LV;let bad=0,n=0,out=0;for(let l=LO[0];l<LO[1];l++){save.baby=l%5;begin(l,0,{dagger:1});timers.length=0;zst='x';let b0=bad;for(let z=0;z<L.n;z++){zone=z;for(let k=0;k<30;k++){let x,zz;for(let q=0;q<50;q++){x=R(-38,38);zz=-ZL*z+R(-37,37);const f=floorAt(x,zz,9);if(f>-1){P.p.set(x,f+.1,zz);if(!hits(P.p,P.r,P.h))break}}P.safe.copy(P.p);P.v.set(0,0,0);P.yaw=R(0,TAU);for(let i=0;i<70;i++){K.KeyW=true;K.Space=k%3===0;P.inv=9;P.rollCd=0;P.dead=0;if(i%25===5)roll();if(i%30===12)P.jb=.13;playerStep(1/60);n++;if(hits({x:P.p.x,y:P.p.y+.02,z:P.p.z},P.r-.03,P.h-.05))bad++;if(Math.abs(P.p.x)>40||P.p.y<-5||P.p.y>40)out++}}}K.KeyW=K.Space=false;
+ // every gate can be reached on foot, and the pacifier stands on something
+ const r=[];for(let z=0;z<L.n-1;z++){flood(0,-ZL*z-38);r.push(flow[nIdx(0,-ZL*z+32)])}const sc=L.zones[1].secrets.map(s=>s.x+','+(s.z+ZL)+' floor '+floorAt(s.x,s.z,s.y+.3).toFixed(1));console.log(TH.name,L.D.s+1,'in brick',bad-b0,'steps to gate',r.join(),'pacifier',sc.join(' '))}
+console.log('steps',n,'inside a brick',bad,'out of level',out);save.nubs=777;store();console.log('saved',JSON.parse(localStorage.getItem(SKEY)).nubs);

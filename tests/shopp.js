@@ -1,0 +1,6 @@
+const TAB='p';
+// buys and swaps abilities with real clicks: never more than three on, never overspends. Leaves the tab on screen
+const click=q=>{const b=document.querySelector(q);if(!b||b.disabled||b.closest('[hidden]'))return'BLOCKED';b.click();return'ok'};save.own={gun:2};P.w='gun';save.nubs=4000;showMap();const r=[click('#mshop'),click('[data-tab="a"]')];
+for(const k of ['regen','speed','luck','jump'])r.push(k+' '+click(`[data-ab="${k}"]`)+' on '+save.eq.length+' nubs '+save.nubs);r.push('4th equip',click('[data-eq="jump"]'),save.eq.join());r.push(click('[data-eq="regen"]'),save.eq.join(),click('[data-eq="jump"]'),save.eq.join());r.push(click('[data-ab="speed"]'),click('[data-ab="speed"]'),'speed lv '+save.ab.speed+' nubs '+save.nubs,'max button '+click('[data-ab="speed"]'));
+r.push('packs',click('[data-tab="p"]'),click('[data-pk="jetpack"]'),'nubs '+save.nubs);save.nubs=5000;drawShop();r.push(click('[data-pk="jetpack"]'),save.pack,click('[data-pk="shellpack"]'),save.pack,'owned '+Object.keys(save.pk),click('[data-wear="jetpack"]'),save.pack,click('[data-wear="jetpack"]'),String(save.pack),click('[data-wear="jetpack"]'));
+console.log(r.join(' > '));const s=JSON.parse(localStorage.getItem(SKEY));console.log('saved',JSON.stringify([s.ab,s.eq,s.pk,s.pack]));click('[data-tab="'+(typeof TAB==='undefined'?'a':TAB)+'"]');running=false;

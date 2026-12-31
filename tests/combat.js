@@ -1,0 +1,3 @@
+const all={dagger:5,dynamite:5,fart:5,laser:5,missiles:5};
+const tests=[[0,'dynamite',0],[1,'missiles',0],[2,'fart',0],[3,'laser',1],[4,'dagger',1],[5,'fart',1],[4,'missiles',2],[1,'laser',2]];
+tests.forEach(([l,w,sp],i)=>{save.baby=i%5;begin(l,0,all);P.w=null;pickW(w);P.inv=1e9;run(130);queue=[];for(const e of enemies.slice())dropE(e);const ks=['grunt','shield','rusher','bomber','jet','heavy','sniper'];ks.forEach((k,j)=>{const e=spawn(k,(j-3)*2.6,P.p.z-13-(j%2)*3);e.hp*=3});view=sp===2?(i===6?2:1):0;run(20);lookAt(enemies[3].p.x,1.4,enemies[3].p.z);run(5);K.fire=true;if(sp===1)special();for(let q=0;q<(w==='dynamite'?47:sp?50:38);q++){K.fire=true;step(1/60)}snap(w+(sp===1?' MAX POWER':'')+' view'+view+' alive '+enemies.length+' puffs '+PUFF.a.length)});show();

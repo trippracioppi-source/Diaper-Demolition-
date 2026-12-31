@@ -1,0 +1,3 @@
+// the halfway checkpoint: kept after dying, for the right bosses only, gone in a fresh start
+const die=()=>{P.inv=0;P.used=true;hurtP(1e6);if(!(P.dead>0))throw Error("did not die");for(let i=0;i<420;i++){if(!(P.dead>0))P.inv=9;step(1/60)}return bosses.map(b=>b.K.n+' '+Math.round(b.hp/b.max*100)+'%').join()};
+for(const w of [0,2,5]){begin(w*3+2,3,{gun:5});for(let i=0;i<400;i++){P.inv=9;step(1/60)}const r=['60%: '];for(const b of bosses){b.inv=0;hurtE(b,b.max*.4)}r.push(die());for(const b of bosses){b.inv=0;b.floor=0;hurtE(b,b.max*.55)}r.push('| past half: ',die());begin(w*3+2,3,{gun:5});for(let i=0;i<400;i++){P.inv=9;step(1/60)}r.push('| fresh start: ',bosses.map(b=>Math.round(b.hp/b.max*100)+'%').join());console.log(TH.name,r.join(''))}
