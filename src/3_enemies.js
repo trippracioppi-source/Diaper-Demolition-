@@ -20,11 +20,11 @@ const lvK=()=>1+.28*lvl;const cen=(e,o=V())=>o.set(e.p.x,e.p.y+e.h*.55,e.p.z);
 function spawn(kind,x,z,y){kind=roleOf(kind);const skin=SETS[TH.w][kind],X=(SK||skins())[skin];let K={...KINDS[kind],...X.k};const g=makeRig(skin),vet=lvl>0&&kind!=='heavy'&&Math.random()<Math.min(.17,.05+.025*lvl);if(vet)K={...K,hp:K.hp*2.1,nub:K.nub*2,dmg:K.dmg*1.25,cd:K.cd.map(x=>x*.75),r:(K.r||.55)*1.2,h:2.65};if(y===undefined)y=Math.max(0,floorAt(x,z,2.6,.3));const e={kind,skin,X,K,g,vet,dg:1,p:V(x,y+.01,z),v:V(),r:K.r||.55,h:K.h||2.2,hp:K.hp*lvK()*DF.hp,yaw:0,ph:R(0,6),cd:R(.8,2.2),wind:0,stun:.5,slow:0,flash:0,age:0,strafe:Math.random()<.5?1:-1,see:false,seeT:R(0,.2),fly:!!K.fly,ground:true,was:true};e.max=e.hp;if(kind==='shield'){e.lid=mesh((X.lid||'lidgrass')+'_all');e.lid.position.set(0,1.05,.85);g.add(e.lid);e.lidHp=1}e.yaw=Math.atan2(P.p.x-x,P.p.z-z);enemies.push(e);scene.add(g);for(let i=0;i<8;i++)puff(V(x,y+R(0,2),z),0xffffff,{s:.35,t:.4});S('clack');return e}
 const dropE=e=>{const i=enemies.indexOf(e);if(i>=0)enemies.splice(i,1);scene.remove(e.g);if(e.line){scene.remove(e.line);e.line=null}e.dead=true};
 // damage. returns true when it got through
-function hurtE(e,d,o={}){if(e.dead||e.inv>0)return false;if(P.crash>0)d*=2;d*=1+AV('power');if(e.shielded){S('clang');note('Smash the purple generators!');return false}
+function hurtE(e,d,o={}){if(e.dead||e.inv>0)return false;if(P.crash>0)d*=2;if(PU('double'))d*=2;d*=1+AV('power');if(e.shielded){S('clang');note('Smash the purple generators!');return false}
  if((e.lid||e.front)&&o.from&&!(e.stun>0&&e.front)){const a=Math.abs(wrapA(Math.atan2(o.from.x-e.p.x,o.from.z-e.p.z)-e.yaw));if(a<1.05&&!o.pierce){if(e.lid&&o.bonk){bricks(cen(e),8,[0xf7c325,0x2b6fd6]);e.g.remove(e.lid);e.lid=null;e.stun=1.6;S('clang');return true}d*=o.blast||o.chip?.4:.12;S('clang')}}
  if(e.stun>0&&e.boss)d*=1.5;e.hp-=d;if(e.floor&&e.hp<e.floor)e.hp=e.floor;/* long boss fights: milk every eighth of the health bar */if(e.boss){if(!bossHalf&&halves(e)&&bosses.every(b=>b.hp<=b.max/2)){bossHalf=true;later(1,()=>note('Halfway! If you go kablooey now, you start from here.'))}const q=Math.ceil(Math.max(0,e.hp)/e.max*8);if(q<(e.milk??8)&&q>0){dropItem('bottle',V(lerp(P.p.x,e.p.x,.3),P.p.y+1,lerp(P.p.z,e.p.z,.3)));note('Milk! Grab it!')}e.milk=Math.min(e.milk??8,q)}e.flash=.07;hitMark(e.hp<=0);S('hit');stats.dmg+=d;if(!e.boss){if(o.kb&&e.kind!=='heavy'){e.v.x+=o.kb.x;e.v.z+=o.kb.z;e.v.y=Math.max(e.v.y,o.kb.y||0);e.kick=.3}if(o.stun)e.stun=Math.max(e.stun,o.stun)}if(e.hp<=0)killE(e,o);return true}
 function killE(e,o={}){if(e.dead)return;const c=cen(e);if(e.boss)return bossDown(e);dropE(e);if(home(4)&&!(P.crash>0)&&e.kind!=='generator'&&(P.co=(P.co||0)+1)>=8){P.co=0;P.crash=7;S('max');shake(.5);say_('CRASH OUT!',1.4)}if(e.kind==='generator'){explodeFx(c,3);S('boom',.7);dropItem('bottle',c);return}const big=e.kind==='heavy';bricks(c,big?26:13,e.X.c,big?13:10,big?1.4:1);boomFx(c,big?3.4:1.9);S('boom',big?1:.6);shake(big?.35:.12);combo.n++;combo.t=4.5;stats.kills++;if(!P.dead)P.hp=Math.min(P.maxhp,P.hp+AV('thirst')*(big?2:1));P.rage=Math.min(100,P.rage+(big?9:3.2)*(1+AV('rage')));
- dropNubs(c,Math.round(e.K.nub*comboX()));if(Math.random()<(P.hp<45?.17:.07)||big)dropItem('bottle',c)}
+ dropNubs(c,Math.round(e.K.nub*comboX()*(o.nx||1)));if(Math.random()<(P.hp<45?.17:.07)||big)dropItem('bottle',c);puDrop(e,c,big)}
 // ---- hostile shots
 const RED=lin(0xff4a30),PINK=lin(0xff4ad0),CYAN=lin(0x5cf2ff),ORNG=lin(0xff8a1e),PURP=lin(0xc060ff);
 const shootAt=(p,dir,sp,dmg,c=RED,r=.32,o={})=>SHOT.add({p:p.clone(),v:dir.clone().multiplyScalar(sp),dmg:dmg*DF.dmg*(1+.09*lvl),c,r,t:5,...o});
@@ -68,7 +68,7 @@ function trooper(e,dt){const K=e.K,zc=-ZL*zone;e.age+=dt;e.stun-=dt;e.slow-=dt;e
  e.p.x=clamp(e.p.x,-39.2,39.2);e.p.z=clamp(e.p.z,zc-39,zc+41);if(e.fly)e.p.y=Math.min(e.p.y,14);const mv=hyp(e.p.x-px,e.p.z-pz);
  // stuck: break the brick in the way
  e.still=(wx||wz)&&mv<.012&&!e.perch&&e.stun<=0?(e.still||0)+dt:0;if(e.still>2){e.still=0;if(e.wall&&e.wall.prop&&e.wall.prop.hp<1e6)hurtProp(e.wall.prop,60);else if(e.ground){e.v.y=10;e.strafe*=-1}}
- if(e.p.y<-1.05&&!e.fly){const c=e.p.clone();for(let i=0;i<12;i++)puff(c,TH.liq[1],{s:.4,v:V(R(-3,3),R(4,9),R(-3,3))});killE(e);return}
+ if(e.p.y<(e.fly?-3:-1.05)){/* flyers can climb back out, unless they end up under the floor */const c=e.p.clone();for(let i=0;i<12;i++)puff(c,TH.liq[1],{s:.4,v:V(R(-3,3),R(4,9),R(-3,3))});killE(e);return}
  e.ph+=mv*2.6;rigE(e,dt,mv/dt)}
 const LG=new T.BoxGeometry(.05,.05,1);
 // wings, propellers and blades

@@ -1,0 +1,4 @@
+// buys, upgrades and swaps close-up weapons with real clicks
+const click=q=>{const b=document.querySelector(q);if(!b||b.disabled||b.closest('[hidden]'))return'BLOCKED';b.click();return'ok'};save.own={gun:2};P.w='gun';save.nubs=6000;showMap();const r=[click('#mshop'),click('[data-tab="m"]')];
+r.push('saber',click('[data-ml="mlsaber"]'),save.mq,save.nubs,click('[data-ml="mlsaber"]'),'lv '+save.ml.mlsaber,save.nubs,'too poor '+click('[data-ml="mlsaber"]'));r.push('rattle',click('[data-mq="rattle"]'),save.mq,'again '+click('[data-mq="rattle"]'));save.nubs=9000;drawShop();r.push(click('[data-ml="mlsaber"]'),'lv '+save.ml.mlsaber,'max '+click('[data-ml="mlsaber"]'),click('[data-mq="mlsaber"]'),save.mq,click('[data-ml="mlbat"]'),save.mq,save.nubs);console.log(r.join(' > '));const s=JSON.parse(localStorage.getItem(SKEY));console.log('saved',JSON.stringify([s.ml,s.mq]));
+localStorage.setItem(SKEY,'{}');running=false;

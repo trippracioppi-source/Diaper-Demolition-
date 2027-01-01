@@ -1,0 +1,2 @@
+// the game screen with power-ups running
+save.ml={rattle:1,mlsaber:3};save.mq='mlsaber';save.ab={regen:1,speed:1,luck:1};save.eq=['regen','speed','luck'];save.pack='jetpack';begin(3,0,{missiles:5,gun:3});P.inv=1e9;run(200);for(const k of['rapid','double','star','fever'])takePU(k);run(150);bonk();run(8);hud(true);draw();const u=$('c').toDataURL();document.body.style.background='url('+u+') 0 0/100% 100%';$('c').style.display='none';mode='x';running=false;

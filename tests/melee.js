@@ -1,0 +1,7 @@
+// measures every close-up weapon: damage a second while F is held, reach, behind, shields, bouncing shots, all 3 views
+const go=(k,l=1)=>{save.ml={rattle:1,[k]:l};save.mq=k;begin(0,0,{gun:1});timers.length=0;zst='x';for(const p of props.slice())breakProp(p);P.inv=1e9;P.p.set(0,.1,0);P.yaw=0;run(10)};
+const dummy=(kind,x,z)=>{const e=spawn(kind,x,z);e.K={...e.K,sp:0};e.cd=99;e.inv=0;e.hp=e.max=1e6;e.yaw=Math.atan2(-x,-z);return e};const held1=(e,n,x,z)=>{run(n,['KeyF'],()=>{e.p.set(x,.05,z);e.v.set(0,0,0);e.cd=99});return 1e6-e.hp|0};
+for(const k of MLK){const r=[];go(k);r.push('dps '+(held1(dummy('heavy',0,-2.4),300,0,-2.4)/5|0));go(k,3);r.push('lv3 '+(held1(dummy('heavy',0,-2.4),300,0,-2.4)/5|0));let far=0;for(let d=2;d<8;d+=.25){go(k);const e=dummy('grunt',0,-d);if(held1(e,30,0,-d)>0)far=d}r.push('reach '+far);go(k);r.push('behind '+(held1(dummy('grunt',0,2),40,0,2)>0));
+ go(k);const s=dummy('shield',0,-2.4);s.yaw=0;held1(s,14,0,-2.4);r.push('shield off '+!s.lid+' dmg '+(1e6-s.hp|0));
+ const v=[0,1,2].map(w=>{go(k);view=w;const z=w===1?2.4:-2.4;const d=held1(dummy('grunt',0,z),40,0,z);return d>0});view=0;r.push('views '+v);
+ go(k);P.inv=0;const t=dummy('grunt',0,-14);let hp=P.hp;for(let i=0;i<20;i++){shootAt(V(0,1.3,-10),V(0,0,1),18,5);run(20,['KeyF'],()=>{t.p.set(0,.05,-14);P.p.set(0,.1,0);P.v.set(0,0,0)})}r.push('20 shots: bounced '+(stats.parry||0)+' hurt '+(hp-P.hp|0)+' sent back '+(1e6-t.hp|0));console.log(k,r.join(', '))}

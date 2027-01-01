@@ -15,11 +15,17 @@ Crashout, City: smash 8 enemies for 7 seconds of double damage
 The shop (B) also sells 10 abilities, with 3 levels each: wear up to 3 at once. And 6 backpacks,
 like a Jetpack and a Buddy Drone: wear one at a time.
 
+Close-up weapons go on F: Rattle, Bonk Bat, Boxing Mitts, Giant Spoon, Squeaky Hammer and the Glow
+Saber, which cuts through shields and bounces shots back. Buy them in the shop, 3 levels each.
+
+Smashed enemies sometimes drop a power-up: Sugar Rush (faster shooting), Hot Milk (double damage),
+Superstar (nothing hurts), Nub Fever (double nubs), Freeze Pop, and the Stink Bomb.
+
 W A S D  run            Mouse        look and aim
 Click    fire (hold)    Right click or E   MAX POWER (level 5)
 1 to 6 or wheel  weapon B            shop, any time
 Space    jump, twice    Shift        roll through attacks
-F        bonk (knocks shields off)   R     Tantrum, when the bar is full
+F        close-up weapon (hold)      R     Tantrum, when the bar is full
 G        change perspective          M sound     P or Esc pause
 
 Difficulty is on the map: Crawler (easy), Toddler (normal), Terrible Two (hard).

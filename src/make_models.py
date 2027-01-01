@@ -299,6 +299,21 @@ join('abmax_all',[ball(.4,(0,0,.85),'gYellow',s=16),cyl(.22,.2,(0,0,.42),'gYello
 join('abjump_all',[tor(.3,.055,(0,0,.14+.16*i),'silver',(.16,0,0),20) for i in range(5)]+[cyl(.4,.1,(0,0,.04),'red',v=18),cyl(.4,.12,(0,0,.94),'red',v=18)]+[stud(x,0,1.0,'red',.1,.08) for x in(-.16,.16)])
 join('abrage_all',[ball(.48,(0,0,.62),'red',s=16)]+eyes(-.4,.72,.19,.13)+[box(.34,.08,.12,(0,-.46,.4),'black',.04)]+[cyl(.09,.3,(s*.5,0,.95),'white',.02,rot=(0,s*.8,0),v=8) for s in(-1,1)])
 
+# ---------- close-up weapons (F key). They point down -Y like the other hand items; 'trim' turns gold at the top level
+join('mlbat_all',[cyl(.07,.5,(0,.1,0),'navy',rot=fw,v=12),ball(.1,(0,.36,0),'trim',s=10),cyl(.08,1.1,(0,-.65,0),'yellow',.19,rot=(PI/2,0,0),v=16),ball(.19,(0,-1.2,0),'yellow',(1,.6,1)),cyl(.15,.1,(0,-.62,0),'trim',rot=fw,v=16),cyl(.18,.1,(0,-.92,0),'trim',rot=fw,v=16)])
+join('mlgloves_all',[ball(.3,(0,-.35,0),'red',(1,1.1,.95),s=16),ball(.13,(.25,-.25,.1),'red',(1,1.5,1)),cyl(.2,.24,(0,0,0),'trim',.23,rot=fw,v=16),box(.3,.05,.16,(0,-.66,.06),'white',.03),tor(.22,.03,(0,.1,0),'white',fw)])
+join('mlspoon_all',[cyl(.06,2.3,(0,-.75,0),'silver',rot=fw,v=12),ball(.13,(0,.42,0),'trim',(1,1.3,.7)),ball(.42,(0,-2.2,0),'silver',(.85,1.2,.32),s=16),ball(.32,(0,-2.2,.07),'lime',(.85,1.2,.3),s=14),cyl(.075,.5,(0,.1,0),'trim',rot=fw,v=12)])
+join('mlhammer_all',[cyl(.07,1.5,(0,-.45,0),'yellow',rot=fw,v=12),ball(.1,(0,.32,0),'trim',s=10),cyl(.34,.56,(0,-1.25,0),'hot',v=20,bev=.04)]+[cyl(.4,.16,(0,-1.25,z),'trim',v=20,bev=.03) for z in(-.38,.38)]+[tor(.35,.035,(0,-1.25,z),'white',a=20) for z in(-.14,0,.14)])
+join('mlsaber_all',[cyl(.1,.5,(0,.05,0),'silver',rot=fw,v=14,bev=.02),cyl(.125,.08,(0,-.17,0),'trim',rot=fw,v=14),cyl(.12,.07,(0,.28,0),'trim',rot=fw,v=14),ball(.05,(0,.04,.1),'gRed',s=8)]+[cyl(.115,.05,(0,y,0),'dgray',rot=fw,v=14) for y in(.0,.12)]+[cyl(.085,1.9,(0,-1.16,0),'gCyan',rot=fw,v=14),ball(.085,(0,-2.11,0),'gCyan',s=12)])
+# ---------- power-ups: each floats over a glowing ring
+halo=lambda:[tor(.5,.045,(0,0,.04),'gYellow',a=24)]
+join('purapid_all',halo()+[ball(.3,(0,0,.62),'hot',s=16),tor(.3,.05,(0,0,.62),'white',(0,PI/2,0))]+[cyl(.06,.3,(s*.42,0,.62),'gOrange',.24,rot=(0,s*PI/2,0),v=10) for s in(-1,1)])
+join('pudouble_all',halo()+[ball(.34,(0,0,.5),'gRed',s=16),cyl(.32,.62,(0,0,.88),'gRed',.01,v=14),ball(.2,(0,-.2,.46),'gYellow',s=12),cyl(.1,.4,(.26,0,.78),'gOrange',.01,rot=(0,.3,0),v=8),cyl(.1,.36,(-.27,0,.74),'gOrange',.01,rot=(0,-.35,0),v=8)])
+join('pustar_all',halo()+[ball(.25,(0,0,.68),'gYellow',(1,.6,1),s=14)]+[cyl(.17,.42,(math.sin(a)*.34,0,.68+math.cos(a)*.34),'gYellow',.01,rot=(0,a,0),v=8) for a in[j*2*PI/5 for j in range(5)]]+[ball(.045,(s*.08,-.15,.72),'black',(1,.5,1.6),s=8) for s in(-1,1)])
+join('pufever_all',halo()+[cyl(.3,.13,(.03*(-1)**i,0,.25+.16*i),'gold',v=18,bev=.02) for i in range(4)]+[cyl(.3,.13,(0,0,1.1),'gYellow',rot=fw,v=18,bev=.02)])
+join('pufreeze_all',halo()+[box(.46,.22,.66,(0,0,.82),'gCyan',.1,seg=3),box(.46,.23,.2,(0,0,.62),'white',.06),box(.1,.07,.36,(0,0,.36),'wood',.02)])
+join('pustink_all',halo()+[q for q in nappy(0,0,.5,1.5)]+[ball(r,(x,-.02,z),'gLime',s=10) for x,z,r in((0,.72,.17),(.2,.86,.11),(-.17,.92,.1),(.04,1.06,.08))])
+
 # ---------- pickups and bits
 join('nub_all',[cyl(.3,.14,(0,0,0),'gold',rot=fw,v=16,bev=.03),cyl(.17,.24,(0,0,0),'gYellow',rot=fw,v=14)])
 join('bottle_all',[cyl(.3,.75,(0,0,.4),'white',v=14,bev=.05),cyl(.31,.14,(0,0,.45),'hot'),cyl(.26,.16,(0,0,.86),'sky'),ball(.14,(0,0,1.02),'tan',(1,1,1.4))])
