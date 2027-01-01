@@ -26,7 +26,7 @@ Click    fire (hold)    Right click or E   MAX POWER (level 5)
 1 to 6 or wheel  weapon B            shop, any time
 Space    jump, twice    Shift        roll through attacks
 F        close-up weapon (hold)      R     Tantrum, when the bar is full
-G        change perspective          M sound     P or Esc pause
+G        change perspective          M sound     Tab pause
 
 Difficulty is on the map: Crawler (easy), Toddler (normal), Terrible Two (hard).
 The game saves in the browser by itself.

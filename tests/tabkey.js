@@ -1,0 +1,3 @@
+// Tab pauses and comes back, never moves the focus there, and leaves Tab alone in the other menus
+const key=(c,o={})=>{const e=new KeyboardEvent('keydown',{code:c,cancelable:true,...o});dispatchEvent(e);dispatchEvent(new KeyboardEvent('keyup',{code:c}));return mode+(e.defaultPrevented?' (held)':'')};
+begin(0,0,{gun:1});run(60);const r=[mode,key('Tab'),cur,key('Tab'),'cmd+tab '+key('Tab',{metaKey:true}),'repeat '+key('Tab',{repeat:true}),'P '+key('KeyP'),key('KeyP'),'shop '+key('KeyB'),cur,'tab in shop '+key('Tab'),cur,key('KeyB')];P.inv=0;hurtP(1e6);r.push('while dead '+key('Tab'),key('Tab'));run(200);r.push('back up '+mode);key('Tab');r.push('map');showMap();r.push(key('Tab'));console.log(r.join(' > '));begin(0,0,{gun:1});run(30);key('Tab');running=false;
