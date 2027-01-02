@@ -12,6 +12,9 @@ Aqua, Underwater: hold Space to swim up      Baby Rolo, Ice: skates, faster and 
 Bomber, Air: hold Space for the jetpack      Bubu, Lava: fireproof
 Crashout, City: smash 8 enemies for 7 seconds of double damage
 
+Secret baby: beat King Cinderpail, the last boss, to unlock John. His Time Out (Q) puts everyone
+else in slow motion for 5 seconds, in every world.
+
 The shop (B) also sells 10 abilities, with 3 levels each: wear up to 3 at once. And 6 backpacks,
 like a Jetpack and a Buddy Drone: wear one at a time.
 
@@ -27,6 +30,9 @@ Click    fire (hold)    Right click or E   MAX POWER (level 5)
 Space    jump, twice    Shift        roll through attacks
 F        close-up weapon (hold)      R     Tantrum, when the bar is full
 G        change perspective          M sound     Tab pause
+
+On a phone or tablet, hold it sideways. Left thumb runs, right thumb looks and aims, and the
+buttons do the rest. Tap a weapon to switch to it.
 
 Difficulty is on the map: Crawler (easy), Toddler (normal), Terrible Two (hard).
 The game saves in the browser by itself.

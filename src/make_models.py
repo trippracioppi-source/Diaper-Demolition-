@@ -5,7 +5,7 @@ import bpy, sys, math
 from mathutils import Vector
 bpy.ops.wm.read_factory_settings(use_empty=True); OUT=sys.argv[-1]; mats={}; PI=math.pi
 C=dict(white='F4F1E8',black='16161C',gray='7C858F',dgray='3A4048',silver='B9C2CB',red='D8342B',orange='F2812A',yellow='F7C325',gold='FFC21A',green='3FA648',lime='9BD23C',dgreen='1F6B45',teal='1FA3A0',blue='2B6FD6',navy='22356F',sky='7CC8F0',ice='CFEFFA',purple='7A3FB8',violet='B384E8',pink='F58FB4',hot='E63F86',brown='7A4A2A',tan='D9B27A',wood='A86E3C',
- s1='F6C9A0',s2='8A5434',s3='E3A876',s4='FAD9BC',s5='B9774A',cheek='F2938A',gYellow='FFE24A',gRed='FF4A30',gCyan='5CF2FF',gLime='B8FF4A',gOrange='FF8A1E',gPurple='D07BFF',trim='E04A3A',blonde='F8DF8A',dblonde='C99A3C',choco='4B2A17',cocoa='8B5A34',dcocoa='5E3A20',hairb='5A3419',satin='C08A55',basalt='2E262C',ash='54464C')
+ s1='F6C9A0',s2='8A5434',s3='E3A876',s4='FAD9BC',s5='B9774A',cheek='F2938A',gYellow='FFE24A',gRed='FF4A30',gCyan='5CF2FF',gLime='B8FF4A',gOrange='FF8A1E',gPurple='D07BFF',trim='E04A3A',blonde='F8DF8A',dblonde='C99A3C',choco='4B2A17',cocoa='8B5A34',dcocoa='5E3A20',hairb='5A3419',satin='C08A55',s6='E4B28A',lbrown='9C6A3E',dlbrown='80522E',denim='2F6FD0',ddenim='1F4C9C',basalt='2E262C',ash='54464C')
 def mat(n):
     if n not in mats:
         m=mats[n]=bpy.data.materials.new(n); m.use_nodes=True; h=C[n]; c=[int(h[i:i+2],16)/255 for i in(0,2,4)]; c=[x/12.92 if x<=.04045 else((x+.055)/1.055)**2.4 for x in c]
@@ -43,10 +43,10 @@ def join(n,obs,org=(0,0,0)):
     if len(obs)>1: bpy.ops.object.join()
     o=act(); o.name=n; bpy.context.scene.cursor.location=org; bpy.ops.object.origin_set(type='ORIGIN_CURSOR'); return o
 
-# ---------- the five babies (2.3 units tall)
+# ---------- the six babies (2.3 units tall)
 def baby(i,skin,suit,extra):
     k=f'baby{i}'
-    for s,n in((-1,'legR'),(1,'legL')): join(f'{k}_{n}',[cyl(.2,.34,(s*.25,0,.33),skin),box(.38,.56,.24,(s*.25,-.08,.12),suit,.1),box(.3,.1,.1,(s*.25,-.33,.14),'white',.04)],(s*.25,0,.52))
+    for s,n in((-1,'legR'),(1,'legL')): join(f'{k}_{n}',[cyl(.2,.34,(s*.25,0,.33),skin),box(.38,.56,.24,(s*.25,-.08,.12),extra.get('shoe',suit),.1),box(.3,.1,.1,(s*.25,-.33,.14),'white',.04)]+([cyl(.235,.26,(s*.25,0,.4),extra['leg']),tor(.225,.035,(s*.25,0,.28),'sky')] if 'leg' in extra else []),(s*.25,0,.52))
     b=[box(1.02,.84,.5,(0,0,.68),'white',.2,seg=3),tor(.36,.05,(0,0,.93),'white'),box(.92,.7,.5,(0,0,1.1),suit,.16,seg=3),box(.2,.06,.12,(.33,-.42,.78),'gold',.03),box(.2,.06,.12,(-.33,-.42,.78),'gold',.03)]
     b+=[stud(x,-.35,1.18,'gold',.055,.001) for x in(0,)]; b+=[cyl(.07,.05,(0,-.36,z),'gold',rot=(PI/2,0,0),v=10) for z in(1.05,1.22)]
     b+=extra.get('body',[]); slv=suit if extra.get('sleeve') else skin
@@ -78,6 +78,12 @@ hair=bk(1.1,1,.2,(0,.05,2.4),'blonde',3,3)+[box(1.4,.32,.95,(0,.48,1.95),'blonde
 baby(3,'s3','teal',dict(brow='dblonde',head=hair+paci('teal')))
 hair=[box(1.42,1.24,.5,(0,.02,2.3),'brown',.2,seg=3),box(1.3,.24,.8,(0,.52,2.0),'brown',.1),box(.2,.3,.55,(-.66,0,1.9),'brown',.08),box(.2,.3,.55,(.66,0,1.9),'brown',.08),box(1.44,.1,.12,(0,-.58,2.36),'black',.03),stud(0,0,2.54,'brown',.2,.1)]+[cyl(.19,.12,(s*.26,-.62,2.38),'sky',rot=(PI/2,0,0)) for s in(-1,1)]+[tor(.2,.045,(s*.26,-.66,2.38),'gold',(PI/2,0,0)) for s in(-1,1)]
 baby(4,'s5','red',dict(brow='black',head=hair+smile()))
+# John: light brown tufty hair, blue overalls over a white shirt, the diaper just peeking out on top
+hair=bk(1.16,1.0,.18,(0,.05,2.4),'lbrown',3,3)+[box(1.4,.32,.72,(0,.47,2.06),'lbrown',.12)]+[box(.16,.5,.42,(s*.68,.24,2.16),'lbrown',.07) for s in(-1,1)]
+hair+=[box(.34,.2,.24,(x,-.55,z),c,.07,(0,a,0)) for x,z,a,c in((-.42,2.42,.35,'lbrown'),(-.1,2.45,.2,'dlbrown'),(.24,2.44,-.15,'lbrown'),(.5,2.4,-.4,'dlbrown'))]+[box(.3,.55,.22,(x,.02,2.66),c,.08,(0,a,0)) for x,a,c in((-.25,-.35,'lbrown'),(.06,0,'dlbrown'),(.34,.35,'lbrown'))]
+ov=[box(1.08,.9,.44,(0,0,.66),'denim',.18,seg=3),box(.6,.08,.48,(0,-.36,1.06),'denim',.04),box(.34,.05,.22,(0,-.41,1.04),'ddenim',.03),box(.3,.05,.04,(0,-.435,1.13),'sky',.01),box(.62,.08,.3,(0,.36,.98),'denim',.04)]
+ov+=[box(.13,.07,.34,(s*.25,-.35,1.22),'ddenim',.025) for s in(-1,1)]+[box(.13,.74,.07,(s*.25,0,1.345),'ddenim',.025) for s in(-1,1)]+[box(.13,.07,.44,(s*.2,.36,1.17),'ddenim',.025,(0,s*.22,0)) for s in(-1,1)]+[cyl(.07,.05,(s*.25,-.41,1.22),'gold',rot=(PI/2,0,0),v=12) for s in(-1,1)]+[box(.24,.05,.18,(s*.3,-.45,.7),'ddenim',.03) for s in(-1,1)]
+baby(5,'s6','white',dict(brow='dlbrown',leg='denim',shoe='red',sleeve=1,body=ov,head=hair+smile()))
 
 # ---------- weapons: grip at origin, pointing -Y. 'trim' turns gold and glows at full upgrade
 fw=(PI/2,0,0)
@@ -296,6 +302,8 @@ join('abspeed_all',[box(.5,1.1,.2,(0,-.1,.1),'white',.06),box(.46,.8,.3,(0,-.15,
 join('abarmor_all',[box(1.1,.6,.5,(0,0,.72),'white',.16,seg=3),box(.6,.56,.5,(0,0,.4),'white',.16,seg=3)]+[box(.22,.08,.16,(s*.36,-.32,.8),'gold',.03) for s in(-1,1)]+[box(.34,.08,.36,(0,-.33,.58),'gCyan',.06)])
 join('abpower_all',[cyl(.07,1.2,(0,0,.6),'silver',rot=(0,PI/2,0))]+[cyl(.38,.2,(s*.5,0,.6),'navy',rot=(0,PI/2,0),v=20,bev=.03) for s in(-1,1)]+[cyl(.27,.16,(s*.68,0,.6),'red',rot=(0,PI/2,0),v=18,bev=.03) for s in(-1,1)])
 join('abmax_all',[ball(.4,(0,0,.85),'gYellow',s=16),cyl(.22,.2,(0,0,.42),'gYellow',.28,v=14)]+[cyl(.2,.07,(0,0,.28-.09*i),'gray',v=14) for i in range(3)]+[ball(.09,(0,0,.03),'dgray',s=8)]+[box(.06,.06,.22,(math.cos(a)*.62,0,.85+math.sin(a)*.62),'gOrange',.02,(0,PI/2-a,0)) for a in[j*PI/5 for j in range(6)]])
+# Time Out: a toy alarm clock
+join('abtime_all',[cyl(.5,.24,(0,0,.6),'blue',rot=(PI/2,0,0),v=28,bev=.04),cyl(.41,.05,(0,-.13,.6),'white',rot=(PI/2,0,0),v=28),tor(.44,.05,(0,-.13,.6),'gold',(PI/2,0,0)),box(.07,.05,.3,(0,-.18,.72),'black',.02),box(.24,.05,.07,(.1,-.18,.6),'black',.02),ball(.06,(0,-.19,.6),'red',s=8)]+[box(.05,.04,.1,(math.sin(a)*.33,-.17,.6+math.cos(a)*.33),'hot',.01,(0,a,0)) for a in[j*PI/2 for j in range(4)]]+[ball(.19,(s*.32,0,1.13),'gold',(1,.8,.75)) for s in(-1,1)]+[cyl(.06,.2,(s*.3,0,.1),'gold',rot=(0,s*-.4,0),v=8) for s in(-1,1)]+[box(.08,.1,.24,(0,0,1.18),'red',.03)])
 join('abjump_all',[tor(.3,.055,(0,0,.14+.16*i),'silver',(.16,0,0),20) for i in range(5)]+[cyl(.4,.1,(0,0,.04),'red',v=18),cyl(.4,.12,(0,0,.94),'red',v=18)]+[stud(x,0,1.0,'red',.1,.08) for x in(-.16,.16)])
 join('abrage_all',[ball(.48,(0,0,.62),'red',s=16)]+eyes(-.4,.72,.19,.13)+[box(.34,.08,.12,(0,-.46,.4),'black',.04)]+[cyl(.09,.3,(s*.5,0,.95),'white',.02,rot=(0,s*.8,0),v=8) for s in(-1,1)])
 
