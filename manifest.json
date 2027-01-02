@@ -1,0 +1,24 @@
+{
+ "name": "Diaper Demolition",
+ "short_name": "Diaper Demo",
+ "start_url": "Diaper%20Demolition.html",
+ "scope": "./",
+ "display": "fullscreen",
+ "orientation": "landscape",
+ "background_color": "#2f7fe0",
+ "theme_color": "#2f7fe0",
+ "icons": [
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

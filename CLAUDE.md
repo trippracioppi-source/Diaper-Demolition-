@@ -16,4 +16,5 @@ Original brick-toy 3D action game, one self-contained offline HTML file. Babies,
 - Tests for these: `john`, `john2` (pictures), `touch`, `phone1`..`phone7` with `SIZE=844,477`, `phone8` `SIZE=667,462`, `phone9` `SIZE=1024,855`, `phone10` `SIZE=500,900`, `phone11` desktop.
 - `index.html` only forwards to the game, for a web address.
 - Sound: `snd()` runs on every press and rebuilds a stalled audio context. Tests `sound` and `soundfix`, both with `REAL=1`.
+- `icon.png` (drawn by test `icon`) and `manifest.json` are for adding the game to a phone's Home Screen from its web address.
 - Save key `diaper-demolition-1`.
