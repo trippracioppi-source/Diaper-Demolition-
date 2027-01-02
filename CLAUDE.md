@@ -15,4 +15,5 @@ Original brick-toy 3D action game, one self-contained offline HTML file. Babies,
 - John = baby 5, locked until `save.won` (`isLocked`). Time Out (`timeOut`, `P.to`): enemies, shots, hazards and timers made by enemies (`ENT`) run at `TOK` speed; hazards with `mine` do not.
 - Tests for these: `john`, `john2` (pictures), `touch`, `phone1`..`phone7` with `SIZE=844,477`, `phone8` `SIZE=667,462`, `phone9` `SIZE=1024,855`, `phone10` `SIZE=500,900`, `phone11` desktop.
 - `index.html` only forwards to the game, for a web address.
+- Sound: `snd()` runs on every press and rebuilds a stalled audio context. Tests `sound` and `soundfix`, both with `REAL=1`.
 - Save key `diaper-demolition-1`.

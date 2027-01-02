@@ -1,0 +1,3 @@
+// listens to the game's own output. Run with REAL=1
+snd();AC.resume();const an=AC.createAnalyser();an.fftSize=8192;master.connect(an);const pk=()=>{const d=new Float32Array(8192);an.getFloatTimeDomainData(d);return Math.max(...d.map(Math.abs)).toFixed(3)};const w=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{running=false;song=null;await w(200);const o=['state '+AC.state,'quiet '+pk()];for(const k of Object.keys(SFX)){await w(150);try{SFX[k](1)}catch(e){o.push(k+' THREW '+e.message)}await w(60);o.push(k+' '+pk())}console.log(o.join(', '));await w(300);setSong(0,false);for(let i=0;i<20;i++){musicStep();await w(50)}console.log('music '+pk());})();

@@ -12,5 +12,5 @@ CHROME=${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}
 url="file://${O// /%20}/p_$n.html"
 if [ -n "$REAL" ]; then secs=12; set -- ; else secs=70; set -- --virtual-time-budget=90000 --screenshot="$O/$n.png"; fi
 rm -rf "$O/chrome_$n"
-perl -e 'alarm shift; exec @ARGV' $secs "$CHROME" --headless=new --user-data-dir="$O/chrome_$n" --no-first-run --use-angle=metal --mute-audio --window-size=${SIZE:-1400,800} --enable-logging=stderr --v=0 "$@" "$url" > "$O/$n.log" 2>&1
+perl -e 'alarm shift; exec @ARGV' $secs "$CHROME" --headless=new --user-data-dir="$O/chrome_$n" --no-first-run --use-angle=metal --mute-audio --autoplay-policy=no-user-gesture-required --window-size=${SIZE:-1400,800} --enable-logging=stderr --v=0 "$@" "$url" > "$O/$n.log" 2>&1
 echo "== $n"; grep -aA3 "CONSOLE" "$O/$n.log" | sed 's/^.*CONSOLE:[0-9]*\] //; s/, source: .*//' | grep -vE "^--$|ERROR:|WARNING:|AudioContext|bytes written" | cut -c1-1200 | head -40
