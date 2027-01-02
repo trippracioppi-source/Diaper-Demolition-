@@ -13,7 +13,7 @@ Original brick-toy 3D action game, one self-contained offline HTML file. Babies,
 - Close-up weapons: `MEL` (F key, `bonk`, `swing()` = progress, `parry` = saber bouncing shots), saved as `save.ml` levels and `save.mq` equipped. Power-ups: `PUPS`, `PU(k)` = running now, dropped by `puDrop` from `killE`. Tests `melee`, `pups`, `shopm`, `arms`, `hudpu`, `f1`..`f4`.
 - Tests: `shopa`, `shopp`, `perks`, `packs`, `look`, `solidj`(1-3, with jetpack); `w1`..`w7` bots play each world, `minis`(1-3), `megas`, `powers`, `solid`(1-3), `swim`, `worlds` and `zoo` (pictures), `firstrun`, `map`, `migrate`.
 - John = baby 5, locked until `save.won` (`isLocked`). Time Out (`timeOut`, `P.to`): enemies, shots, hazards and timers made by enemies (`ENT`) run at `TOK` speed; hazards with `mine` do not.
-- Tests for these: `john`, `john2` (pictures), `touch`, `phone1`..`phone7` with `SIZE=844,477`, `phone8` `SIZE=667,462`, `phone9` `SIZE=1024,855`, `phone10` `SIZE=500,900`, `phone11` desktop.
+- Tests for these: `john`, `john2` (pictures), `touch`, `phone1`..`phone7` with `SIZE=844,477`, `phone8` `SIZE=667,462`, `phone9` `SIZE=1024,855`, `phone10` `SIZE=500,900`, `phone11` desktop, `phone12` last boss (`SIZE=844,477`).
 - `index.html` only forwards to the game, for a web address.
 - Sound: `snd()` runs on every press and rebuilds a stalled audio context. Tests `sound` and `soundfix`, both with `REAL=1`.
 - `icon.png` (drawn by test `icon`) and `manifest.json` are for adding the game to a phone's Home Screen from its web address.

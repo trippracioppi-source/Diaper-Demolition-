@@ -12,7 +12,7 @@ Aqua, Underwater: hold Space to swim up      Baby Rolo, Ice: skates, faster and 
 Bomber, Air: hold Space for the jetpack      Bubu, Lava: fireproof
 Crashout, City: smash 8 enemies for 7 seconds of double damage
 
-Secret baby: beat King Cinderpail, the last boss, to unlock John. His Time Out (Q) puts everyone
+Secret baby: beat Chud Final Boss to unlock John. His Time Out (Q) puts everyone
 else in slow motion for 5 seconds, in every world.
 
 The shop (B) also sells 10 abilities, with 3 levels each: wear up to 3 at once. And 6 backpacks,
